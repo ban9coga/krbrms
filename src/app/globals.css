@@ -1,4 +1,4 @@
-﻿@import "tailwindcss";
+@import "tailwindcss";
 
 .theme-switch-placeholder {
   display: inline-block;
@@ -2903,6 +2903,63 @@ html[data-theme='dark'] .setting-toggle-control:has(input:checked) .setting-togg
   50% {
     background-position: 8px 2px, 8px 27px, 33px -23px, -17px 2px;
     transform: perspective(500px) rotateY(-5deg) rotateX(-2deg) translate3d(12px, 7px, 0) scale(1.12);
+  }
+}
+
+@media (min-width: 1024px) {
+  .homepage-editorial-topbar > div {
+    min-height: 64px;
+    padding-block: 8px;
+  }
+
+  .homepage-editorial-hero-shell {
+    padding: 10px 10px 12px;
+  }
+
+  .homepage-editorial-hero {
+    min-height: auto;
+  }
+
+  .homepage-editorial-hero-content {
+    width: min(100%, 1100px);
+    padding: 28px 28px 20px;
+  }
+
+  .homepage-editorial-title {
+    max-width: 1100px;
+    margin-top: 14px;
+    font-size: clamp(2.5rem, 4vw, 3.5rem);
+    line-height: 1.1;
+  }
+
+  .homepage-editorial-actions {
+    margin-top: 18px;
+  }
+
+  .homepage-editorial-organizer-cta {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 14px;
+  }
+
+  .homepage-editorial-organizer-button {
+    min-height: 36px;
+    padding: 0 14px;
+    white-space: nowrap;
+  }
+
+  .homepage-editorial-stats {
+    margin-top: 18px;
+    padding: 12px 0;
+  }
+
+  .homepage-editorial-ticker,
+  .homepage-editorial-ticker-track,
+  .homepage-editorial-ticker-group {
+    min-height: 38px;
   }
 }
 

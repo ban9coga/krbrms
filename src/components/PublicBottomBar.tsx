@@ -28,6 +28,7 @@ const footerLinks: Array<{ href: string; label: string; external?: boolean }> = 
   { href: '/live-results', label: 'Live Score' },
   { href: '/registration-status', label: 'Cek Status' },
   { href: '/untuk-panitia', label: 'Untuk Panitia' },
+  { href: 'https://www.pushbike.my.id?utm_source=racepushbike&utm_medium=footer', label: 'Pushbike Academy', external: true },
   { href: SITE_WHATSAPP_URL, label: 'Kontak', external: true },
   { href: '/kebijakan-privasi', label: 'Kebijakan Privasi' },
   { href: '/syarat-ketentuan', label: 'Syarat & Ketentuan' },

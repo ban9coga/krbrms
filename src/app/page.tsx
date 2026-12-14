@@ -1,5 +1,7 @@
 import HeroRace from '../components/HeroRace'
 import MarketingTopbar from '../components/MarketingTopbar'
+import AcademyStrip from '../components/AcademyStrip'
+import AcademySection from '../components/AcademySection'
 import LandingEventCollection, { type LandingEventCardItem } from '../components/LandingEventCollection'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -216,10 +218,12 @@ export default async function LandingPage() {
 
   return (
     <div className="public-page homepage-editorial-page">
+      <AcademyStrip />
       <MarketingTopbar variant="editorial" />
 
       <main>
         <HeroRace liveEvent={liveEvent} hasActiveEvents={activeEvents.length > 0} />
+        <AcademySection utmMedium="home" />
         <LandingEventCollection events={eventCards} />
         {communityLogos.length > 0 && (
           <section className="homepage-editorial-section homepage-editorial-community-section">

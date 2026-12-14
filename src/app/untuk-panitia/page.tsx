@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import MarketingTopbar from '../../components/MarketingTopbar'
+import AcademySection from '../../components/AcademySection'
 import { getPublicFinishedEventArchives } from '../../services/publicFinishedEventArchive'
 import {
   SITE_INSTAGRAM_DM_URL,
@@ -191,6 +192,10 @@ export default async function UntukPanitiaPage() {
           <Link href="/registration-status" className="text-[#6d2b13] underline underline-offset-4">Cek status pendaftaran</Link>
           <Link href="/live-results" className="text-[#6d2b13] underline underline-offset-4">Lihat Live Score</Link>
         </nav>
+
+        <div className="mt-8">
+          <AcademySection utmMedium="panitia" />
+        </div>
       </main>
     </div>
   )
