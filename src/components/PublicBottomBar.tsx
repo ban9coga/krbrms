@@ -188,5 +188,30 @@ export default function PublicBottomBar({ variant = 'default' }: { variant?: 'de
         </div>
       </div>
     </footer>
+    <footer
+      className={`public-mobile-page-footer md:hidden ${editorial ? 'is-editorial' : ''}`}
+      aria-label="Footer RacePushbike"
+    >
+      <div className="public-mobile-page-footer-inner">
+        <div className="public-mobile-page-footer-brand">
+          <p>© {currentYear} RacePushbike.com</p>
+          <p>Platform race pushbike &amp; balance bike Indonesia</p>
+        </div>
+        <nav aria-label="Navigasi footer" className="public-mobile-page-footer-links">
+          {footerLinks.map((item) => item.external ? (
+            <a key={item.href} href={item.href} target="_blank" rel="noopener noreferrer">{item.label}</a>
+          ) : (
+            <Link key={item.href} href={item.href}>{item.label}</Link>
+          ))}
+        </nav>
+        <div className="public-mobile-page-footer-meta">
+          <a href={SITE_INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">Instagram @racepushbike</a>
+          <span>
+            Sistem by{' '}
+            <a href="https://ferntech.my.id" target="_blank" rel="noopener noreferrer">FernTech Studio</a>
+          </span>
+        </div>
+      </div>
+    </footer>
   )
 }
