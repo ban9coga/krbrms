@@ -54,6 +54,7 @@ export default function PublicBottomBar({ variant = 'default' }: { variant?: 'de
   const mobileItemClass = `public-mobile-bottom-item${editorial ? ' is-editorial' : ''}`
 
   return (
+    <>
     <footer
       className={
         editorial
@@ -213,5 +214,6 @@ export default function PublicBottomBar({ variant = 'default' }: { variant?: 'de
         </div>
       </div>
     </footer>
+    </>
   )
 }
