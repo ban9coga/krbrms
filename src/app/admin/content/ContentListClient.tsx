@@ -148,8 +148,10 @@ export default function ContentListClient() {
             <p className="admin-muted mt-2 text-sm">Mulai dari satu topik, lalu susun Insight dan Instagram dari editor yang sama.</p>
           </div>
         ) : (
-          <div className="mt-5 overflow-x-auto rounded-lg border border-slate-200">
-            <table className="min-w-[880px] w-full border-collapse text-left text-sm">
+          <div className="mt-5">
+            <div className="table-mobile-hint">Geser kiri/kanan untuk melihat status dan aksi.</div>
+            <div role="region" aria-label="Daftar konten, geser horizontal untuk melihat semua kolom" tabIndex={0} className="table-scroll-x rounded-lg border border-slate-200">
+            <table className="admin-content-scroll-table min-w-[880px] w-full border-collapse text-left text-sm">
               <thead className="bg-slate-50 text-[11px] uppercase tracking-[0.12em] text-slate-500">
                 <tr>
                   <th className="px-4 py-3">Title / Topic</th>
@@ -187,6 +189,7 @@ export default function ContentListClient() {
                 ))}
               </tbody>
             </table>
+            </div>
           </div>
         )}
       </section>

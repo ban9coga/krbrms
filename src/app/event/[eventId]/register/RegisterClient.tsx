@@ -3016,7 +3016,7 @@ export default function RegisterClient({ eventId }: { eventId: string }) {
         </div>
       )}
 
-      <div className="registration-editorial-submit fixed bottom-4 left-1/2 z-40 flex w-[calc(100%-1.5rem)] max-w-[1120px] -translate-x-1/2 flex-col gap-3 rounded-[1.35rem] border border-[#5a4032] bg-[#1d0d07]/96 px-4 py-3 text-[#fff8e8] shadow-[0_22px_70px_rgba(55,23,9,0.36)] backdrop-blur md:flex-row md:items-center md:justify-between">
+      <div className="registration-editorial-submit fixed bottom-[calc(4rem+env(safe-area-inset-bottom,0px))] left-1/2 z-40 flex w-[calc(100%-1.5rem)] max-w-[1120px] -translate-x-1/2 flex-col gap-3 rounded-[1.35rem] border border-[#5a4032] bg-[#1d0d07]/96 px-4 py-3 text-[#fff8e8] shadow-[0_22px_70px_rgba(55,23,9,0.36)] backdrop-blur md:bottom-4 md:flex-row md:items-center md:justify-between">
         {activeStep === 1 ? (
           <>
             <div className="grid gap-1">

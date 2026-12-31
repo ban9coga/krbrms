@@ -136,8 +136,10 @@ const hasDifferentNickname = (row: { name: string; rider_nickname?: string | nul
 
 function CompactQualificationTable({ batch, showMoto3, large }: { batch: Batch; showMoto3: boolean; large: boolean }) {
   return (
-    <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
-      <table className={`w-full min-w-[720px] border-collapse ${large ? 'text-sm md:text-base' : 'text-xs md:text-sm'}`}>
+    <>
+      <div className="table-mobile-hint mt-2">Geser kiri/kanan untuk lihat semua kolom.</div>
+      <div role="region" aria-label="Tabel hasil kualifikasi, geser horizontal untuk melihat kolom lainnya" tabIndex={0} className="table-scroll-x rounded-xl border border-slate-200 bg-white">
+      <table className={`mc-mobile-scroll-table w-full min-w-[720px] border-collapse ${large ? 'text-sm md:text-base' : 'text-xs md:text-sm'}`}>
         <thead className="bg-slate-100 text-left text-[10px] font-black uppercase tracking-[0.1em] text-slate-500">
           <tr>
             <th className="min-w-[210px] px-3 py-2.5">Rider</th>
@@ -175,15 +177,18 @@ function CompactQualificationTable({ batch, showMoto3, large }: { batch: Batch; 
           ))}
         </tbody>
       </table>
-    </div>
+      </div>
+    </>
   )
 }
 
 function CompactStageTable({ stage, large }: { stage: Stage; large: boolean }) {
   const isFinal = stage.title.trim().toUpperCase().startsWith('FINAL')
   return (
-    <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
-      <table className={`w-full min-w-[620px] border-collapse ${large ? 'text-sm md:text-base' : 'text-xs md:text-sm'}`}>
+    <>
+      <div className="table-mobile-hint mt-2">Geser kiri/kanan untuk lihat semua kolom.</div>
+      <div role="region" aria-label="Tabel hasil babak, geser horizontal untuk melihat kolom lainnya" tabIndex={0} className="table-scroll-x rounded-xl border border-slate-200 bg-white">
+      <table className={`mc-mobile-scroll-table w-full min-w-[620px] border-collapse ${large ? 'text-sm md:text-base' : 'text-xs md:text-sm'}`}>
         <thead className="bg-slate-100 text-left text-[10px] font-black uppercase tracking-[0.1em] text-slate-500">
           <tr>
             <th className="min-w-[220px] px-3 py-2.5">Rider</th>
@@ -211,7 +216,8 @@ function CompactStageTable({ stage, large }: { stage: Stage; large: boolean }) {
           ))}
         </tbody>
       </table>
-    </div>
+      </div>
+    </>
   )
 }
 

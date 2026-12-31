@@ -1,6 +1,6 @@
 import HeroRace from '../components/HeroRace'
 import MarketingTopbar from '../components/MarketingTopbar'
-import AcademyStrip from '../components/AcademyStrip'
+import PwaInstallInvite from '../components/PwaInstallInvite'
 import AcademySection from '../components/AcademySection'
 import LandingEventCollection, { type LandingEventCardItem } from '../components/LandingEventCollection'
 import Image from 'next/image'
@@ -218,7 +218,7 @@ export default async function LandingPage() {
 
   return (
     <div className="public-page homepage-editorial-page">
-      <AcademyStrip />
+      <PwaInstallInvite />
       <MarketingTopbar variant="editorial" />
 
       <main>

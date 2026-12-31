@@ -20,6 +20,7 @@ type Row = {
   gate_moto2: number | null
   gate_moto3: number | null
   name: string
+  rider_nickname?: string | null
   no_plate: string
   club: string
   photo_thumbnail_url?: string | null
@@ -58,6 +59,7 @@ type Batch = {
 type RotatingMotoRow = {
   rider_id: string
   name: string
+  rider_nickname?: string | null
   no_plate: string
   club: string
   photo_thumbnail_url?: string | null
@@ -85,6 +87,7 @@ type RotatingMotoView = {
 type QualificationOverallRow = {
   rider_id: string
   name: string
+  rider_nickname?: string | null
   no_plate: string
   rank: number
   total_point: number | null
@@ -104,6 +107,7 @@ type StageRow = {
   rider_id: string
   gate: number | null
   name: string
+  rider_nickname?: string | null
   no_plate: string
   club: string | null
   photo_thumbnail_url?: string | null
@@ -137,6 +141,18 @@ export type LiveScoreData = {
 }
 
 const finalStageDisplayOrder = FINAL_MOTO_DISPLAY_ORDER
+
+const getDistinctRiderNickname = (name: string, nickname?: string | null) => {
+  const trimmedNickname = nickname?.trim()
+  return trimmedNickname && trimmedNickname.toLocaleLowerCase() !== name.trim().toLocaleLowerCase()
+    ? trimmedNickname
+    : null
+}
+
+function RiderNicknameLabel({ name, nickname }: { name: string; nickname?: string | null }) {
+  const displayNickname = getDistinctRiderNickname(name, nickname)
+  return displayNickname ? <small className="live-score-nickname-label">Panggilan: {displayNickname}</small> : null
+}
 
 const getStageGroupSortKey = (title: string) => {
   const normalized = title.trim().toUpperCase()
@@ -515,6 +531,7 @@ export default function LiveScoreClient({
     type StandingDraft = {
       rider_id: string
       name: string
+      rider_nickname: string | null
       no_plate: string
       rank: number
       next_class_label: string | null
@@ -530,12 +547,13 @@ export default function LiveScoreClient({
       isDisqualified: boolean
     }
     const standingsByRider = new Map<string, StandingDraft>()
-    const getStanding = (riderId: string, name: string, noPlate: string) => {
+    const getStanding = (riderId: string, name: string, riderNickname: string | null | undefined, noPlate: string) => {
       let standing = standingsByRider.get(riderId)
       if (!standing) {
         standing = {
           rider_id: riderId,
           name,
+          rider_nickname: riderNickname ?? null,
           no_plate: noPlate,
           rank: Number.MAX_SAFE_INTEGER,
           next_class_label: null,
@@ -556,7 +574,7 @@ export default function LiveScoreClient({
     }
 
     qualificationOverallRows.forEach((row) => {
-      const standing = getStanding(row.rider_id, row.name, row.no_plate)
+      const standing = getStanding(row.rider_id, row.name, row.rider_nickname, row.no_plate)
       standing.rank = row.rank
       standing.next_class_label = row.next_class_label
       standing.fallbackTotalPoint = row.total_point
@@ -570,7 +588,7 @@ export default function LiveScoreClient({
 
     batches.forEach((batch) => {
       batch.rows.forEach((row) => {
-        const standing = getStanding(row.rider_id, row.name, row.no_plate)
+        const standing = getStanding(row.rider_id, row.name, row.rider_nickname, row.no_plate)
         const assigned = [row.assigned_moto1, row.assigned_moto2, row.assigned_moto3]
         const points = [row.point_moto1, row.point_moto2, row.point_moto3]
         const motoTotals = [row.total_point_moto1, row.total_point_moto2, row.total_point_moto3]
@@ -634,6 +652,7 @@ export default function LiveScoreClient({
       return {
         rider_id: standing.rider_id,
         name: standing.name,
+        rider_nickname: standing.rider_nickname,
         no_plate: standing.no_plate,
         rank: standing.rank !== Number.MAX_SAFE_INTEGER ? standing.rank : standing.dynamicRank ?? Number.MAX_SAFE_INTEGER,
         next_class_label: standing.next_class_label,
@@ -754,6 +773,7 @@ export default function LiveScoreClient({
             .map((row) => ({
               rider_id: row.rider_id,
               name: row.name,
+              rider_nickname: row.rider_nickname,
               no_plate: row.no_plate,
               club: row.club,
               photo_thumbnail_url: row.photo_thumbnail_url,
@@ -1100,7 +1120,10 @@ export default function LiveScoreClient({
                             className={`qualification-standing-row${row.displayRank !== null && row.displayRank <= 3 ? ` is-podium-${row.displayRank}` : ''}`}
                           >
                             <td className="text-center">{renderRankBadge(row.displayRank)}</td>
-                            <td className="live-score-rider-name font-extrabold">{row.name}</td>
+                            <td className="live-score-rider-name font-extrabold">
+                              {row.name}
+                              <RiderNicknameLabel name={row.name} nickname={row.rider_nickname} />
+                            </td>
                             <td>{row.no_plate}</td>
                             <td className="qualification-standing-moto-point text-center font-bold">{row.total_point_moto1 ?? '-'}</td>
                             <td className="qualification-standing-moto-point text-center font-bold">{row.total_point_moto2 ?? '-'}</td>
@@ -1152,6 +1175,7 @@ export default function LiveScoreClient({
                                   <span>{row.name}</span>
                                   <RiderNotificationButton eventId={eventId} riderId={row.rider_id} riderName={row.name} riderPlate={row.no_plate} />
                                 </div>
+                                <RiderNicknameLabel name={row.name} nickname={row.rider_nickname} />
                                 <small>#{row.no_plate}</small>
                                 <small>{row.club || '-'}</small>
                               </td>
@@ -1182,6 +1206,7 @@ export default function LiveScoreClient({
                               {showRiderPhotos && <td>{riderPhotoCell(row.name, row.no_plate, row.photo_thumbnail_url)}</td>}
                               <td className="live-score-rider-name font-extrabold">
                                 <span className="inline-flex items-center gap-2">{row.name}<RiderNotificationButton eventId={eventId} riderId={row.rider_id} riderName={row.name} riderPlate={row.no_plate} /></span>
+                                <RiderNicknameLabel name={row.name} nickname={row.rider_nickname} />
                               </td>
                               <td>{row.no_plate}</td>
                               <td>{row.club || '-'}</td>
@@ -1297,6 +1322,7 @@ export default function LiveScoreClient({
                             <span>{row.name}</span>
                             <RiderNotificationButton eventId={eventId} riderId={row.rider_id} riderName={row.name} riderPlate={row.no_plate} />
                           </div>
+                          <RiderNicknameLabel name={row.name} nickname={row.rider_nickname} />
                           <small>#{row.no_plate}</small>
                           <small>{row.club || '-'}</small>
                         </td>
@@ -1355,6 +1381,7 @@ export default function LiveScoreClient({
                             <span>{row.name}</span>
                             <RiderNotificationButton eventId={eventId} riderId={row.rider_id} riderName={row.name} riderPlate={row.no_plate} />
                           </div>
+                          <RiderNicknameLabel name={row.name} nickname={row.rider_nickname} />
                           {(row.status === 'DQ' || row.status === 'PENDING') && (
                             <span className={`mt-1 inline-flex w-fit rounded-full border px-2 py-0.5 text-[10px] font-black uppercase tracking-[0.08em] ${statusBadgeClass(row.status)}`}>{row.status}</span>
                           )}
@@ -1434,6 +1461,7 @@ export default function LiveScoreClient({
                               <span>{row.name}</span>
                               <RiderNotificationButton eventId={eventId} riderId={row.rider_id} riderName={row.name} riderPlate={row.no_plate} />
                             </div>
+                            <RiderNicknameLabel name={row.name} nickname={row.rider_nickname} />
                             <small>#{row.no_plate}</small>
                             <small>{row.club || '-'}</small>
                           </td>
@@ -1469,6 +1497,7 @@ export default function LiveScoreClient({
                               <span>{row.name}</span>
                               <RiderNotificationButton eventId={eventId} riderId={row.rider_id} riderName={row.name} riderPlate={row.no_plate} />
                             </div>
+                            <RiderNicknameLabel name={row.name} nickname={row.rider_nickname} />
                           </td>
                           <td>{row.no_plate}</td>
                           <td className="whitespace-nowrap">{row.club || '-'}</td>

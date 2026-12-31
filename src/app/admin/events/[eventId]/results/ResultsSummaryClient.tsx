@@ -914,7 +914,9 @@ export default function ResultsSummaryClient({ eventId }: { eventId: string }) {
                 Belum ada hasil final yang bisa dihitung untuk leaderboard tim.
               </div>
             ) : (
-              <div className="table-scroll-x" style={{ overscrollBehaviorX: 'contain', WebkitOverflowScrolling: 'touch' }}>
+              <>
+              <div className="table-mobile-hint" style={{ margin: '8px 12px 0 12px' }}>Geser kiri/kanan untuk lihat semua kolom.</div>
+              <div role="region" aria-label="Leaderboard tim, geser horizontal untuk melihat kolom lainnya" tabIndex={0} className="table-scroll-x" style={{ overscrollBehaviorX: 'contain', WebkitOverflowScrolling: 'touch' }}>
                 <table className="table-striped" style={{ width: '100%', borderCollapse: 'collapse', minWidth: 720 }}>
                   <thead>
                     <tr style={{ background: '#e2e8f0', textAlign: 'left' }}>
@@ -954,6 +956,7 @@ export default function ResultsSummaryClient({ eventId }: { eventId: string }) {
                   </tbody>
                 </table>
               </div>
+              </>
             )}
           </div>
         )}

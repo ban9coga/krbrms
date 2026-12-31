@@ -95,7 +95,6 @@ export default function HeroRace({
               
             </Link>
           </div>
-
           <div className="homepage-editorial-organizer-cta">
             <p>Komunitas atau EO? Percayakan event pushbike Anda dengan RacePushbike.com</p>
             <Link href="/untuk-panitia" className="homepage-editorial-organizer-button">

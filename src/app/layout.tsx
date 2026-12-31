@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import { Anton, Plus_Jakarta_Sans } from 'next/font/google'
 import FloatingLiveScoreButton from '../components/FloatingLiveScoreButton'
 import { AppDialogProvider } from '../components/AppDialogProvider'
-import { LiveEventAvailabilityProvider } from '../components/PublicBottomBar'
+import { LiveEventAvailabilityProvider, PublicMobilePageFooter } from '../components/PublicBottomBar'
 import { PwaRegister } from '../components/PwaRegister'
 import { ThemeProvider } from '../components/ThemeProvider'
 import { getLiveEvent } from '../lib/liveEvent'
@@ -94,6 +94,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <ThemeProvider>
             <AppDialogProvider>
               {children}
+              <PublicMobilePageFooter />
               <FloatingLiveScoreButton hasLiveEvent={Boolean(liveEvent)} />
             </AppDialogProvider>
           </ThemeProvider>

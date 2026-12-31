@@ -40,6 +40,7 @@ type MotoRiderRow = {
 type QualificationOverallRow = {
   rider_id: string
   name: string
+  rider_nickname?: string | null
   no_plate: string
   rank: number
   total_point: number | null
@@ -1398,6 +1399,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ eventId:
         return {
           rider_id: row.rider_id,
           name: rider.name,
+          rider_nickname: rider.rider_nickname ?? null,
           no_plate: rider.no_plate_display,
           rank: Number(row.position),
           total_point: row.points,
